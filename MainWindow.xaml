@@ -1,0 +1,89 @@
+<Window x:Class="WpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="星环 · 智能制造数据中心" Height="900" Width="1600" MinHeight="760" MinWidth="1200"
+        WindowState="Maximized" Background="#07111E" Foreground="#D8E9F5" FontFamily="Microsoft YaHei UI">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="#0D1B2A" />
+        <SolidColorBrush x:Key="LineBrush" Color="#18364A" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#7592A8" />
+        <Style x:Key="PanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="Margin" Value="5" />
+        </Style>
+        <Style x:Key="DashButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#91B2C7" />
+            <Setter Property="Background" Value="#102235" />
+            <Setter Property="BorderBrush" Value="#1B4057" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="#15364D" /><Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#20C8E8" /><Setter Property="Foreground" Value="#E4FAFF" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="#087F9B" /><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.82" /><Setter Property="Foreground" Value="White" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ButtonBorder" Property="Opacity" Value="0.45" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TableHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#10273A" /><Setter Property="Foreground" Value="#8FAFC2" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" /><Setter Property="BorderBrush" Value="#1B4057" />
+            <Setter Property="Padding" Value="9,8" /><Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="TableCellStyle" TargetType="DataGridCell">
+            <Setter Property="Foreground" Value="#C5D8E5" /><Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="8,5" />
+            <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#16405A" /><Setter Property="Foreground" Value="White" /></Trigger></Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="16,12">
+        <Grid.RowDefinitions><RowDefinition Height="62" /><RowDefinition Height="100" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="5,0,5,8">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="38" Height="38" CornerRadius="10" Background="#10374B" BorderBrush="#20C8E8" BorderThickness="1" Margin="0,0,12,0"><TextBlock Text="✦" Foreground="#42DDF4" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                <StackPanel><TextBlock Text="星环 · 智能制造数据中心" FontSize="21" FontWeight="Bold" Foreground="#E5F5FF" /><TextBlock Text="NEBULA INDUSTRIAL INTELLIGENCE  /  REAL-TIME MONITORING" FontSize="9" Foreground="#63849A" Margin="1,3,0,0" /></StackPanel>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,18,0">
+                <Button Style="{StaticResource DashButton}" Content="总览" Margin="3,0" Click="NavButton_Click" />
+                <Button Style="{StaticResource DashButton}" Content="设备监控" Margin="3,0" Click="NavButton_Click" />
+                <Button Style="{StaticResource DashButton}" Content="数据分析" Margin="3,0" Click="NavButton_Click" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Ellipse Width="8" Height="8" Fill="#36D99A" Margin="0,0,7,0" /><TextBlock Text="系统运行中" Foreground="#89B7A7" VerticalAlignment="Center" Margin="0,0,15,0" />
+                <TextBlock x:Name="ClockText" Text="--:--:--" FontFamily="Consolas" FontSize="16" Foreground="#43D7F1" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,3">
+            <Border Style="{StaticResource PanelStyle}" Padding="15,10"><Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="设备在线" Foreground="#7694A8" FontSize="12" /><TextBlock x:Name="OnlineValue" Text="128" FontSize="26" FontWeight="Bold" Foreground="#E4F6FF" Margin="0,3,0,0" /></StackPanel><TextBlock Grid.Column="1" Text="●" Foreground="#35D89B" FontSize="17" VerticalAlignment="Top" /></Grid></Border>
+            <Border Style="{StaticResource PanelStyle}" Padding="15,10"><Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="当前产量 / 件" Foreground="#7694A8" FontSize="12" /><TextBlock x:Name="OutputValue" Text="8,426" FontSize="26" FontWeight="Bold" Foreground="#45D6F1" Margin="0,3,0,0" /></StackPanel><TextBlock Grid.Column="1" Text="↗" Foreground="#45D6F1" FontSize="22" VerticalAlignment="Center" /></Grid></Border>
+            <Border Style="{StaticResource PanelStyle}" Padding="15,10"><Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="综合良品率" Foreground="#7694A8" FontSize="12" /><TextBlock x:Name="YieldValue" Text="98.62%" FontSize="26" FontWeight="Bold" Foreground="#E4F6FF" Margin="0,3,0,0" /></StackPanel><TextBlock Grid.Column="1" Text="◉" Foreground="#F3B94F" FontSize="20" VerticalAlignment="Center" /></Grid></Border>
+            <Border Style="{StaticResource PanelStyle}" Padding="15,10"><Grid><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><StackPanel><TextBlock Text="设备综合效率 OEE" Foreground="#7694A8" FontSize="12" /><TextBlock x:Name="OeeValue" Text="86.4%" FontSize="26" FontWeight="Bold" Foreground="#E4F6FF" Margin="0,3,0,0" /></StackPanel><TextBlock Grid.Column="1" Text="▥" Foreground="#AB8CFF" FontSize="19" VerticalAlignment="Center" /></Grid></Border>
+        </UniformGrid>
+        <Grid Grid.Row="2" Margin="0,0,0,-5">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*" /><ColumnDefinition Width="1.35*" /><ColumnDefinition Width="1.05*" /></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="1.08*" /><RowDefinition Height="0.92*" /></Grid.RowDefinitions>
+            <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource PanelStyle}"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><DockPanel Margin="0,0,0,7"><StackPanel DockPanel.Dock="Left"><TextBlock Text="生产趋势" FontSize="15" FontWeight="SemiBold" /><TextBlock Text="实时产能 · 近 24 小时" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" /></StackPanel><Button DockPanel.Dock="Right" Style="{StaticResource DashButton}" Content="实时 ▾" Padding="8,4" /></DockPanel><Canvas x:Name="LineChartCanvas" Grid.Row="1" ClipToBounds="True" /></Grid></Border>
+            <Border Grid.Column="1" Grid.Row="0" Style="{StaticResource PanelStyle}"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><DockPanel Margin="0,0,0,7"><StackPanel><TextBlock Text="工位温度热力图" FontSize="15" FontWeight="SemiBold" /><TextBlock Text="生产线 A · 温度分布 (°C)" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" /></StackPanel><TextBlock DockPanel.Dock="Right" Text="低  ▰ ▰ ▰  高" Foreground="#7F9CAF" FontSize="10" VerticalAlignment="Center" /></DockPanel><Canvas x:Name="HeatmapCanvas" Grid.Row="1" ClipToBounds="True" /></Grid></Border>
+            <Border Grid.Column="2" Grid.Row="0" Style="{StaticResource PanelStyle}"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><DockPanel Margin="0,0,0,7"><StackPanel><TextBlock Text="班组产量" FontSize="15" FontWeight="SemiBold" /><TextBlock Text="当日完成量 · 件" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" /></StackPanel><TextBlock DockPanel.Dock="Right" Text="目标 2,500" Foreground="#7F9CAF" FontSize="10" VerticalAlignment="Center" /></DockPanel><Canvas x:Name="BarChartCanvas" Grid.Row="1" ClipToBounds="True" /></Grid></Border>
+            <Border Grid.Column="0" Grid.Row="1" Style="{StaticResource PanelStyle}"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><DockPanel Margin="0,0,0,6"><StackPanel Orientation="Horizontal"><TextBlock Text="设备状态" FontSize="15" FontWeight="SemiBold" /><TextBlock Text="  ·  实时数据" Foreground="#6E8DA2" FontSize="10" VerticalAlignment="Center" /></StackPanel><Button DockPanel.Dock="Right" Style="{StaticResource DashButton}" Content="导出" Padding="9,3" Click="ExportButton_Click" /></DockPanel><DataGrid x:Name="DeviceGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserResizeRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#183246" Background="Transparent" BorderThickness="0" RowBackground="#0D1B2A" AlternatingRowBackground="#102031" Foreground="#C5D8E5" FontSize="11" ColumnHeaderStyle="{StaticResource TableHeaderStyle}" CellStyle="{StaticResource TableCellStyle}" SelectionUnit="FullRow"><DataGrid.Columns><DataGridTextColumn Header="设备" Binding="{Binding Name}" Width="*" /><DataGridTextColumn Header="状态" Binding="{Binding State}" Width="65" /><DataGridTextColumn Header="温度" Binding="{Binding Temperature}" Width="65" /><DataGridTextColumn Header="效率" Binding="{Binding Efficiency}" Width="65" /></DataGrid.Columns></DataGrid></Grid></Border>
+            <Border Grid.Column="1" Grid.Row="1" Style="{StaticResource PanelStyle}"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><DockPanel Margin="0,0,0,6"><StackPanel><TextBlock Text="二维工艺轨迹" FontSize="15" FontWeight="SemiBold" /><TextBlock Text="路径规划 · 坐标模拟" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" /></StackPanel><Button DockPanel.Dock="Right" Style="{StaticResource DashButton}" Content="重置视图" Padding="8,4" Click="ResetView_Click" /></DockPanel><Canvas x:Name="Drawing2DCanvas" Grid.Row="1" ClipToBounds="True" Background="#091522" /></Grid></Border>
+            <Grid Grid.Column="2" Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions><Border Grid.Column="0" Style="{StaticResource PanelStyle}" Padding="11"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><StackPanel Margin="0,0,0,6"><TextBlock Text="点云扫描" FontSize="14" FontWeight="SemiBold" /><TextBlock Text="3D 点位模拟" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" /></StackPanel><Canvas x:Name="PointCloudCanvas" Grid.Row="1" ClipToBounds="True" /></Grid></Border><Border Grid.Column="1" Style="{StaticResource PanelStyle}" Padding="11"><Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions><StackPanel Margin="0,0,0,6"><TextBlock Text="三维模型" FontSize="14" FontWeight="SemiBold" /><TextBlock Text="等距投影示意" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" /></StackPanel><Canvas x:Name="Model3DCanvas" Grid.Row="1" ClipToBounds="True" /></Grid></Border></Grid>
+        </Grid>
+    </Grid>
+</Window>
